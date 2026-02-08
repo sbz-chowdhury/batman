@@ -3,48 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Batman Secret for Tiasha 💋🦇</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <title>Secret Batman for Tiasha 🦇💋</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
   <style>
-    body { margin:0; padding:0; font-family:'Great Vibes', cursive; background:#000; color:#fff; height:100vh; overflow:hidden; }
+    body { margin:0; padding:0; font-family:'Great Vibes', 'Dancing Script', cursive; background:#000; color:#fff; height:100vh; overflow:hidden; }
     #intro { position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 1.5s; z-index:10; }
     #intro.hidden { opacity:0; pointer-events:none; }
-    .logo { width:280px; height:auto; filter:drop-shadow(0 0 40px #ff0000); animation:pulse 4s infinite; }
-    @keyframes pulse { 0%,100% {transform:scale(1);} 50% {transform:scale(1.1);} }
-    .text { margin-top:50px; font-size:2.2rem; color:#ff4d4d; text-shadow:0 0 20px #ff0000; cursor:pointer; transition:all 0.5s; }
-    .text:hover { transform:scale(1.1); color:#fff; }
-    #main { position:fixed; inset:0; background:linear-gradient(#1a0000,#000); display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; transition:opacity 2s; pointer-events:none; }
+    .logo { width:320px; height:auto; filter:drop-shadow(0 0 50px #ff0000); animation:pulse 5s infinite; }
+    @keyframes pulse { 0%,100% {transform:scale(1);} 50% {transform:scale(1.12);} }
+    .text { margin:40px 0; font-size:2.5rem; color:#ff4d4d; text-shadow:0 0 25px #ff0000; cursor:pointer; transition:all 0.5s; text-align:center; }
+    .text:hover { transform:scale(1.08); color:#fff; }
+    .bats { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .bat { position:absolute; font-size:1.8rem; color:#ff3333; opacity:0.7; animation:fly linear infinite; }
+    @keyframes fly { 0% {transform:translate(-10vw, 120vh) rotate(0deg);} 100% {transform:translate(110vw, -20vh) rotate(720deg);} }
+    #main { position:fixed; inset:0; background:linear-gradient(#110000,#000); display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; transition:opacity 2.5s; pointer-events:none; }
     #main.visible { opacity:1; pointer-events:auto; }
-    .batman-pic { width:400px; max-width:85%; border-radius:20px; box-shadow:0 0 80px #ff0066; margin-bottom:30px; animation:float 7s ease-in-out infinite; }
-    @keyframes float { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-25px);} }
-    h1 { font-size:6rem; color:#ff3366; text-shadow:0 0 40px #ff0066; margin:20px; animation:glow 3s infinite alternate; }
-    @keyframes glow { from {text-shadow:0 0 30px #ff0066;} to {text-shadow:0 0 80px #ff0066,0 0 120px #ff0066;} }
+    .pic { width:420px; max-width:90%; border-radius:25px; box-shadow:0 0 90px #ff0066; margin-bottom:30px; animation:float 8s ease-in-out infinite; }
+    @keyframes float { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-30px);} }
+    h1 { font-size:7rem; color:#ff3399; text-shadow:0 0 50px #ff0066, 0 0 100px #ff0066; margin:20px; animation:glow 4s infinite alternate; }
+    @keyframes glow { from {text-shadow:0 0 40px #ff0066;} to {text-shadow:0 0 100px #ff0066,0 0 150px #ff0066;} }
+    .music-btn { margin-top:20px; padding:15px 40px; font-size:1.8rem; background:#ff3366; color:#fff; border:none; border-radius:50px; cursor:pointer; box-shadow:0 0 30px #ff0066; transition:all 0.4s; }
+    .music-btn:hover { background:#ff1a66; transform:scale(1.1); }
     .hearts { position:absolute; inset:0; pointer-events:none; }
-    .heart { position:absolute; font-size:2.5rem; animation:rise 12s linear infinite; opacity:0.9; }
-    @keyframes rise { 0% {transform:translateY(110vh) rotate(0deg);} 100% {transform:translateY(-30vh) rotate(1080deg);} }
-    audio { display:none; }
+    .heart { position:absolute; font-size:2.8rem; animation:rise 15s linear infinite; opacity:0.8; }
+    @keyframes rise { 0% {transform:translateY(110vh) rotate(0deg);} 100% {transform:translateY(-40vh) rotate(1440deg);} }
   </style>
 </head>
 <body>
 
-  <!-- Intro -->
+  <!-- Intro with flying bats -->
   <div id="intro">
-    <img class="logo" src="https://www.iconsdb.com/icons/preview/red/batman-xxl.png" alt="Red Batman Logo">
-    <div class="text" onclick="reveal()">If you wanna know who is the real Batman... click here 💋🦇</div>
+    <img class="logo" src="https://e1.pngegg.com/pngimages/1014/520/png-clipart-batman-red-hood-logo-render.png" alt="Red Batman Logo">
+    <div class="text" onclick="reveal()">If you wanna know who is the real Batman...<br>click here 💋🦇</div>
+    
+    <!-- Small flying bats on intro -->
+    <div class="bats" id="bats"></div>
   </div>
 
   <!-- Main Page -->
   <div id="main">
-    <img class="batman-pic" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0e5b5b5e-5b5e-4b5e-9b5e-5b5e5b5e5b5e/shapitox-batman-roses.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzBlNWI1YjVlLTViNWUtNGI1ZS05YjVlLTViNWU1YjVlNWI1ZVwvc2hhcGl0b3gtYmF0bWFuLXJvc2VzLmpwZyJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTpmaWxlLmRvd25sb2FkIl19.example" alt="Batman with Red Roses" onerror="this.src='https://via.placeholder.com/400x600/ff0000/000?text=Batman+with+Red+Roses+💐';">
-    <h1>Fuck You Tiasha... 🔥ᶠᶸᶜᵏᵧₒᵤ </h1>
+    <img class="pic" src="https://c8.alamy.com/comp/2RYN7H5/love-and-valentines-day-concept-romantic-smiling-man-giving-you-gift-box-and-bouquet-of-flowers-on-date-standing-over-blue-bac-2RYN7H5.jpg" alt="Batman with Red Roses" onerror="this.src='https://via.placeholder.com/420x700/ff0000/fff?text=Red+Roses+Bouquet+💐';">
+    <h1>Fuck You, Tiasha... 🔥</h1>
+    
+    <button class="music-btn" onclick="playMusic()">Play Romantic Song 💕</button>
 
     <div class="hearts" id="hearts"></div>
-
+    
     <audio id="music" loop>
       <source src="https://cdn.pixabay.com/download/audio/2023/08/07/audio_8b9d7e5f5f.mp3?filename=midnight-sexy-music-nights-311625.mp3" type="audio/mpeg">
-      <!-- Fallback sensual track -->
       Your browser doesn't support audio.
     </audio>
   </div>
@@ -53,25 +59,37 @@
     function reveal() {
       document.getElementById('intro').classList.add('hidden');
       document.getElementById('main').classList.add('visible');
-
-      const music = document.getElementById('music');
-      music.volume = 0.35;
-      music.play().catch(e => {
-        console.log("Click anywhere to play music");
-        document.body.addEventListener('click', () => music.play(), {once: true});
-      });
-
-      // Floating hearts/kisses
+      
+      // Flying hearts
       setInterval(() => {
         const h = document.createElement('div');
         h.className = 'heart';
         h.innerHTML = Math.random() > 0.5 ? '❤️' : '💋';
         h.style.left = Math.random()*100 + 'vw';
-        h.style.animationDuration = (Math.random()*8 + 10) + 's';
+        h.style.animationDuration = (Math.random()*10 + 12) + 's';
         document.getElementById('hearts').appendChild(h);
-        setTimeout(() => h.remove(), 20000);
-      }, 500);
+        setTimeout(() => h.remove(), 25000);
+      }, 700);
     }
+
+    function playMusic() {
+      const music = document.getElementById('music');
+      music.volume = 0.4;
+      music.play();
+      alert("Music shuru! Enjoy the vibe 💋"); // optional alert if needed
+    }
+
+    // Flying small bats on intro page
+    setInterval(() => {
+      const bat = document.createElement('div');
+      bat.className = 'bat';
+      bat.innerHTML = '🦇';
+      bat.style.left = Math.random()*100 + 'vw';
+      bat.style.animationDuration = (Math.random()*15 + 10) + 's';
+      bat.style.fontSize = (Math.random()*1 + 1.2) + 'rem';
+      document.getElementById('bats').appendChild(bat);
+      setTimeout(() => bat.remove(), 20000);
+    }, 800);
   </script>
 
 </body>
