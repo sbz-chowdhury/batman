@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Batman Secret 💋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Cinzel Decorative', cursive;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+    }
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.5s ease;
+      z-index: 10;
+    }
+    #intro.hidden { opacity: 0; pointer-events: none; }
+    .batman-logo {
+      width: 300px;
+      height: auto;
+      filter: drop-shadow(0 0 30px #ff0000);
+      animation: pulse 3s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .click-text {
+      margin-top: 40px;
+      font-size: 1.8rem;
+      color: #ff4d4d;
+      text-shadow: 0 0 15px #ff0000;
+      cursor: pointer;
+      transition: all 0.4s;
+      font-family: 'Great Vibes', cursive;
+      letter-spacing: 2px;
+    }
+    .click-text:hover { transform: scale(1.1); color: #fff; }
+
+    #main-page {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, #1a0000, #000);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 2s ease 0.5s;
+      pointer-events: none;
+    }
+    #main-page.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .batman-rose {
+      width: 380px;
+      max-width: 90%;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 0 60px rgba(255,0,0,0.6);
+      margin-bottom: 30px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+      color: #ff3366;
+      text-shadow: 0 0 30px #ff0066, 0 0 60px #ff0066;
+      margin: 20px 0;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #ff0066; }
+      to { text-shadow: 0 0 60px #ff0066, 0 0 100px #ff0066; }
+    }
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      color: #ff3366;
+      animation: rise linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes rise {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-20vh) rotate(720deg); }
+    }
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Screen -->
+  <div id="intro">
+    <img class="batman-logo" src="https://www.iconsdb.com/icons/preview/red/batman-xxl.png" alt="Red Batman Logo">
+    <div class="click-text" onclick="revealSecret()">If you wanna know who is the real Batman... click here 💋</div>
+  </div>
+
+  <!-- Main Romantic Page -->
+  <div id="main-page">
+    <img class="batman-rose" src="https://i.pinimg.com/originals/0d/5e/9f/0d5e9f0b0e0e0e0e0e0e0e0e0e0e0e0e.jpg" alt="Batman with Red Roses" onerror="this.src='https://via.placeholder.com/400x600/ff0000/fff?text=Batman+with+Roses';">
+    <h1>I Love You, Tiasha... 💔🔥</h1>
+    
+    <!-- Floating hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Sensual Romantic Background Music (royalty-free from Pixabay/Uppbeat style) -->
+    <audio id="bgMusic" loop autoplay>
+      <source src="https://cdn.pixabay.com/audio/2023/08/07/audio_8b9d7e5f5f.mp3" type="audio/mpeg">
+      <!-- Alternative sensual track if above fails -->
+      <source src="https://assets.codepen.io/605876/sensual-ambient.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    function revealSecret() {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('main-page').classList.add('visible');
+      
+      // Start music (user interaction required for autoplay in most browsers)
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.4;
+      music.play().catch(() => console.log("Autoplay blocked - click anywhere if needed"));
+
+      // Create floating hearts
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💋';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+        document.getElementById('hearts').appendChild(heart);
+        setTimeout(() => heart.remove(), 15000);
+      }, 600);
+    }
+
+    // Optional: Click anywhere to play music if autoplay blocked
+    document.body.addEventListener('click', () => {
+      document.getElementById('bgMusic').play();
+    }, { once: true });
+  </script>
+
+</body>
+</html>
